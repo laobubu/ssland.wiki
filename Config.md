@@ -1,48 +1,53 @@
-## 向导
+## 最简单安装方式
 
-在 Linux 服务器上，可以使用向导程序 `./install.sh` 进行下列配置：
+假定你使用的是管理员权限运行以下指令。如果当前不是管理员账号，可以试着在每一个指令前面加上 `sudo `，例如 `sudo ls`。
 
-1. 安装必要的依赖。如果没有 Shadowsocks 则会安装一个 Python 版的 Shadowsocks。
-2. （如果是第一次使用）配置一些基础选项，创建 SSLand 管理员账户，并保存。
-3. 开启或关闭用于流量统计的 cronjob。
-4. 开启或关闭 SSLand Web 服务器程序的自动启动功能。
-5. 更新 Shadowsocks 配置，重新启动 Web 服务器程序。
+### 第一步
 
-## 配置文件 config.py
+确保服务器上已经安装 Python（≥2.7 或者 3.x）、pip。大多数 Linux 发行版都已经自带。
 
-使用文本编辑器修改内容即可。多数的配置项都有注释，以下为一些额外的备注：
+如果不确定是否已经安装，可以试着运行 `python -V` 和 `pip -V` 指令，若都显示出了版本号则表示已安装。
 
-### SS_EXEC 和 SS_CONF
+稍后的脚本会使用 pip 下载并安装 Python 版本的 Shadowsocks，因此如果有其他版本的服务端程序，请先停止（并删除）。
 
-`SS_EXEC` 为 Shadowsocks 的启动命令。
+### 第二步
 
-例如你的启动命令为 `sudo ssserver -c /etc/ss.conf -d start`，那么就使用 `["sudo", "ssserver", "-c", "/etc/ss.conf"]`。注意里面不包含 `-d start` 这两个参数，因为 SSLand 在启动的时候会自己添上它的。
+下载 SSLand 程序。*这个步骤不需要管理员权限。*
 
-`SS_CONF` 为 Shadowsocks 的配置文件路径。请确保这个配置文件是启动 Shadowsocks 时使用的。
+如果你已安装 git，可以运行以下指令。如果没有，则可以下载并解压[程序源码压缩包]。
+```bash
+git clone https://github.com/laobubu/ssland.git
+```
 
-SSLand 如果没有找到配置文件，会自动创建一个，并默认使用 `aes-256-cfb` 加密方式。
+[程序源码压缩包]: https://github.com/laobubu/ssland/archive/universal.zip
 
-以下为一个例子，使用 `aes-256-cfb` 加密方式，在 8051 端口开启了一个 Shadowsocks，密码为 `password` ：
+### 第三步
+
+创建并编辑文件 `/etc/shadowsocks.json`，设置服务器的 IP 地址、加密方式等信息。
 
 ```json
 {
-    "server": "0.0.0.0",
-    "port_password": {
-        "8051": "password"
-    },
+    "server": "你的服务器IP地址",
+    "port_password": {},
     "timeout": 300,
-    "method": "aes-256-cfb",
-    "workers": 4,
-    "fast_open": true
+    "method": "aes-256-cfb"
 }
 ```
 
-### 其他注意点
+### 第四步
 
-将 `USER_SALT` 字符串内容修改得独一无二。此字符串用于用户密码的哈希计算。向导程序会自动生成。
+使用 `cd 你的SSLand文件夹路径` 指令，进入程序所在文件夹，然后执行第一次运行时，需要的配置操作：
 
-将 `WEB_PORT` 修改为其他端口，不管怎样都不建议使用默认的 8080 端口。向导程序会询问用户。
+```
+./tools/setup.sh
+```
 
-修改用户端口的生成方式 `user_port`。用户端口号使用此公式生成。可以将其从 lambda 表达式改写为一个较复杂的函数。
+当询问是否创建管理员用户时，输入 `y` 并设置管理员用户的信息。
 
-如果当初采用的是 `git clone` 的方式下载的 SSLand，此时应创建一个提交。执行命令 `git commit -am "Config"` 即可。日后要更新 SSLand 时直接运行 `git pull` 即可。
+### 第五步
+
+（可选）添加开机启动项，启动脚本为 `(cd 你的SSLand文件夹路径 && ./ssland.py -d start)`
+
+## 其他注意点
+
+如果采用的是 `git clone` 的方式下载的 SSLand，日后要更新 SSLand 时直接运行 `git pull` 即可。
