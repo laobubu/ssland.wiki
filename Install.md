@@ -50,4 +50,13 @@ git clone https://github.com/laobubu/ssland.git
 
 ## 其他注意点
 
-如果采用的是 `git clone` 的方式下载的 SSLand，日后要更新 SSLand 时直接运行 `git pull` 即可。
+### Upgrading
+
+如果采用的是 `git clone` 的方式下载的 SSLand，日后要更新 SSLand 时直接运行以下脚本即可：
+
+```bash
+git pull
+sudo pip install -r requirements.txt
+```
+
+如果是通过复制文件的方式下载的，则需要比对 `config.py` 是否发生了变化，手动修改之后，将其他文件覆盖。
