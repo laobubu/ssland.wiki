@@ -48,7 +48,17 @@ git clone https://github.com/laobubu/ssland.git
 
 （可选）添加开机启动项，启动脚本为 `(cd 你的SSLand文件夹路径 && ./ssland.py -d start)`
 
+记得设置 PATH 环境变量，以避免遇到 SSLand 自动启动了，而 Shadowsocks 没有启动的情况。
+
 ## 其他注意点
+
+### Root Privilege
+
+程序也可以在非 root 情况下安装，在开始运行 `setup.sh` 之前，只需要先：
+
+1. 使用特权运行一次 `pip install -r requirements.txt`
+2. 修改 `tools/common.sh`， 删除第四行（含有 `[ ! $EUID = 0 ]` 的那一行）
+3. 确保当前账号有权限读取（不必写入） Shadowsocks 配置文件
 
 ### Upgrading
 
