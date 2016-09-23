@@ -58,7 +58,7 @@ git clone https://github.com/laobubu/ssland.git
 
 1. 使用特权运行一次 `pip install -r requirements.txt`
 2. 修改 `tools/common.sh`， 删除第四行（含有 `[ ! $EUID = 0 ]` 的那一行）
-3. 确保当前账号有权限读取（不必写入） Shadowsocks 配置文件
+3. 确保当前账号对 Shadowsocks 配置文件具有 read 权限
 
 ### Upgrading
 
